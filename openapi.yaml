@@ -1,0 +1,41 @@
+openapi: 3.0.0
+info:
+  title: DLR ZIP Delivery Checker
+  version: 1.0.0
+paths:
+  /:
+    post:
+      operationId: check_zip_delivery
+      summary: Sends ZIP code to Zapier Webhook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ZipCheckInput'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZipCheckResult'
+servers:
+  - url: https://hooks.zapier.com/hooks/catch/22668895/u4xsh59
+components:
+  schemas:
+    ZipCheckInput:
+      type: object
+      properties:
+        user_zip:
+          type: string
+          description: The ZIP code to check
+    ZipCheckResult:
+      type: object
+      properties:
+        deliverable:
+          type: boolean
+        distance:
+          type: number
+        nearest_zip:
+          type: string
