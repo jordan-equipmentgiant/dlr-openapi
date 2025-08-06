@@ -3,9 +3,9 @@ info:
   title: DLR ZIP Delivery Checker
   version: 1.0.0
 paths:
-  /:
+  /check_zip:
     post:
-      operationId: check_zip_delivery
+      operationId: post_zip_check
       summary: Sends ZIP code to Zapier Webhook
       requestBody:
         required: true
